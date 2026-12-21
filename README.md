@@ -31,6 +31,6 @@ The workflow fails early with an actionable error if any Unity licensing secret 
 
 ## Current implementation boundary
 
-Implemented: Unity project/package foundation, Android manifest, ARM64/IL2CPP build entry point, bootstrap-scene generation, and GitHub Actions build workflow.
+Implemented: Unity project/package foundation, Android manifest, ARM64/IL2CPP build entry point, bootstrap/map scene generation, VR arm locomotion, hand animation hooks, comfort settings, room/network interfaces, server-profile/progression contracts, cosmetic and monster definitions, owner/moderator authorization models, event state, VR menus, lobby safe-zone hooks, and GitHub Actions build workflow.
 
-Not implemented: gameplay and movement, Meta identity, networking/rooms/voice, secure owner roles, maps, progression/backend, cosmetics, monsters/events, and production visual/audio assets. These systems must be implemented and tested in later phases; do not treat this scaffold as a finished or installable game until an actual Unity build succeeds.
+External setup still required: a real Meta identity/provider integration, dedicated or hosted multiplayer transport and voice chat, server authority endpoints, persistent database/backend credentials, and production licensed art/audio assets. The repository intentionally does not contain placeholder credentials or fake online behavior. The Unity editor can regenerate all original scaffold scenes from `QuestAndroidBuild.Build`; no Unity map assets or APK can be produced on this host because Unity is absent.
