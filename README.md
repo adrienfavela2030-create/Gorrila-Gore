@@ -23,11 +23,9 @@ The bootstrap scene is scaffolding, not a playable game. A successful Unity buil
 
 The workflow `.github/workflows/build-android.yml` runs on pushes to `main` and manually through **Actions > Build Quest Android APK > Run workflow**. Add these repository Actions secrets before running it:
 
-- `UNITY_LICENSE`: Unity license contents in the format supported by GameCI
-- `UNITY_EMAIL`: Unity account email
-- `UNITY_PASSWORD`: Unity account password
+- `UNITY_LICENSE`: contents of a Unity license file in the format supported by GameCI
 
-The workflow fails early with an actionable error if any Unity licensing secret is absent. It uploads the generated APK as the `GorrilaGore-Quest-APK` artifact. No service credentials are currently required; multiplayer, identity, voice, and persistence providers have not been selected or connected.
+The workflow fails early with an actionable error if the Unity license secret is absent. It uploads the generated APK as the `GorrilaGore-Quest-APK` artifact. No Unity account password is required by this workflow. No service credentials are currently required; multiplayer, identity, voice, and persistence providers have not been selected or connected.
 
 ## Current implementation boundary
 
