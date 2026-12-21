@@ -1,4 +1,4 @@
-name: Build Quest Android APK
+name: Build Godot Quest APK
 
 on:
   workflow_dispatch:
@@ -10,37 +10,55 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    name: Build ARM64 Quest APK
+  export-android:
+    name: Export ARM64 Android APK
     runs-on: ubuntu-latest
     steps:
-      - name: Check Unity license
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-        run: |
-          if [ -z "$UNITY_LICENSE" ]; then
-            echo "::error::Configure the UNITY_LICENSE repository Actions secret with the contents of your Unity license file."
-            exit 1
-          fi
-
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Build Android APK
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
-          projectPath: .
-          unityVersion: 2022.3.62f1
-          targetPlatform: Android
-          buildMethod: GorrilaGore.Editor.QuestAndroidBuild.Build
-          customParameters: -logFile -
+          distribution: temurin
+          java-version: "17"
 
-      - name: Upload APK
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0" \
+            "ndk;28.1.13356709"
+
+      - name: Set up Godot and export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: true
+
+      - name: Configure Godot Android SDK path
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\n' \
+            "$ANDROID_HOME" > "$HOME/.config/godot/editor_settings-4.tres"
+
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit
+
+      - name: Export Quest APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Quest Android" build/GorrilaGore-Quest.apk
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: GorrilaGore-Quest-APK
-          path: Artifacts/*.apk
+          path: build/GorrilaGore-Quest.apk
           if-no-files-found: error
           retention-days: 14

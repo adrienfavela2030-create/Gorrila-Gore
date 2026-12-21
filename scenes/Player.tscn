@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_body"]
+radius = 0.28
+height = 1.6
+
+[sub_resource type="SphereShape3D" id="SphereShape_hand"]
+radius = 0.12
+
+[sub_resource type="SphereMesh" id="SphereMesh_hand"]
+radius = 0.09
+height = 0.18
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.8, 0)
+shape = SubResource("CapsuleShape_body")
+
+[node name="XROrigin" type="XROrigin3D" parent="."]
+
+[node name="Head" type="XRCamera3D" parent="XROrigin"]
+position = Vector3(0, 1.6, 0)
+current = true
+
+[node name="LeftController" type="XRController3D" parent="XROrigin"]
+tracker = &"left_hand"
+
+[node name="Contact" type="Area3D" parent="XROrigin/LeftController"]
+collision_layer = 0
+collision_mask = 1
+
+[node name="Collision" type="CollisionShape3D" parent="XROrigin/LeftController/Contact"]
+shape = SubResource("SphereShape_hand")
+
+[node name="Visual" type="MeshInstance3D" parent="XROrigin/LeftController"]
+mesh = SubResource("SphereMesh_hand")
+
+[node name="RightController" type="XRController3D" parent="XROrigin"]
+tracker = &"right_hand"
+
+[node name="Contact" type="Area3D" parent="XROrigin/RightController"]
+collision_layer = 0
+collision_mask = 1
+
+[node name="Collision" type="CollisionShape3D" parent="XROrigin/RightController/Contact"]
+shape = SubResource("SphereShape_hand")
+
+[node name="Visual" type="MeshInstance3D" parent="XROrigin/RightController"]
+mesh = SubResource("SphereMesh_hand")
