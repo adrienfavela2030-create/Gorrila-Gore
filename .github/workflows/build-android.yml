@@ -60,12 +60,24 @@ jobs:
             "$ANDROID_HOME" "$JAVA_HOME" "$HOME/debug.keystore" \
             > "$HOME/.config/godot/editor_settings-4.tres"
 
+      - name: Verify Android export tools
+        run: |
+          test -x "$JAVA_HOME/bin/java"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -f "$ANDROID_HOME/ndk/28.1.13356709/source.properties"
+          test -f "$HOME/debug.keystore"
+
       - name: Import project resources
         run: godot --headless --editor --path . --quit
 
       - name: Export Quest APK
         run: |
           mkdir -p build
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/debug.keystore"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           godot --headless --path . --export-debug "Quest Android" build/GorrilaGore-Quest.apk
 
       - name: Upload APK artifact

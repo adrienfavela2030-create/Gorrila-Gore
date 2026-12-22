@@ -42,7 +42,7 @@ func _build_lobby() -> void:
 	title.font_size = 76
 	title.outline_size = 8
 	title.pixel_size = 0.006
-	title.position = Vector3(0, 2.5, -5.5)
+	title.position = Vector3(0, 4.0, -5.5)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.modulate = Color(0.85, 1, 0.96)
 	add_child(title)
@@ -57,7 +57,7 @@ func _build_lobby() -> void:
 		var column := index % 3
 		var row := int(index / 3)
 		var x := (column - 1) * 5.2
-		var z := 3.0 + row * 6.0
+		var z := -9.0 - row * 6.0
 		_add_box("Portal Plinth " + map_names[index], Vector3(x, 0.55, z),
 			Vector3(2.6, 1.1, 1.8), map_colors[index])
 		_add_label(map_names[index], Vector3(x, 1.8, z - 0.2), 34)
