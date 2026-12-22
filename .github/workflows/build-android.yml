@@ -36,6 +36,16 @@ jobs:
             "build-tools;35.0.0" \
             "ndk;28.1.13356709"
 
+      - name: Create debug signing key
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$HOME/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+
       - name: Set up Godot and export templates
         uses: chickensoft-games/setup-godot@v2
         with:
@@ -46,8 +56,9 @@ jobs:
       - name: Configure Godot Android SDK path
         run: |
           mkdir -p "$HOME/.config/godot"
-          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' \
-            "$ANDROID_HOME" "$JAVA_HOME" > "$HOME/.config/godot/editor_settings-4.tres"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' \
+            "$ANDROID_HOME" "$JAVA_HOME" "$HOME/debug.keystore" \
+            > "$HOME/.config/godot/editor_settings-4.tres"
 
       - name: Import project resources
         run: godot --headless --editor --path . --quit
